@@ -1,0 +1,22 @@
+digraph Mind {
+ graph [bgcolor="white", rankdir=LR, splines=curved, overlap=false, nodesep=0.28, ranksep=0.75, pad=0.25, fontname="Arial"];
+ node [shape=box, style="rounded,filled", fillcolor="#F4F7FB", color="#58708A", fontname="Arial", fontsize=12, margin="0.12,0.08"];
+ edge [color="#8293A6", penwidth=1.3, arrowsize=0.7];
+ root [label="Компьютерное зрение\nв сельском хозяйстве", shape=ellipse, fillcolor="#DCEBFA", color="#315B83", fontsize=17, penwidth=2];
+ app [label="Области применения", fillcolor="#EAF4EA"];
+ case [label="Исследуемый кейс", fillcolor="#EAF4EA"];
+ data [label="Данные", fillcolor="#FFF4DE"];
+ methods [label="Методы CV", fillcolor="#FFF4DE"];
+ params [label="Состояния и параметры", fillcolor="#F3EAF8"];
+ kpi [label="Результаты / KPI", fillcolor="#F3EAF8"];
+ risks [label="Риски и ограничения", fillcolor="#FCECEC"];
+ root -> {app case data methods params kpi risks};
+ app1 [label="Сорняки и культура\nБолезни и вредители\nПодсчёт и фенотипирование\nОценка урожая и уборка"];
+ case1 [label="Посевы сои\nRGB-камера на агрегате\nРаспознавание сорняка\nТочечное опрыскивание"];
+ data1 [label="Изображения / видео\nРучная разметка\nСкорость и время\nКоманды форсунок / расход"];
+ methods1 [label="Классическая обработка\nМашинное обучение\nГлубокое обучение:\nYOLO / SSD, U-Net"];
+ params1 [label="Очередь кадров Q\nЗадержка T_sys\nСкорость v\nПорог уверенности τ\nГеометрия камеры и форсунки"];
+ kpi1 [label="Полнота R\nТочность P\nЭкономия раствора S\nФактическое попадание"];
+ risks1 [label="Освещение и тени\nСходство растений\nСтадия роста и сезон\nВибрация и задержка\nПереносимость между полями"];
+ app -> app1; case -> case1; data -> data1; methods -> methods1; params -> params1; kpi -> kpi1; risks -> risks1;
+}

@@ -1,0 +1,33 @@
+digraph Process {
+ graph [bgcolor="white", rankdir=TB, splines=ortho, nodesep=0.18, ranksep=0.25, pad=0.2, fontname="Arial", fontsize=11, ratio=compress, size="8.0,9.0"];
+ node [shape=box, style="rounded,filled", fillcolor="#F5F8FC", color="#496783", fontname="Arial", fontsize=11, margin="0.13,0.08"];
+ edge [color="#526D82", penwidth=1.35, arrowsize=0.7, fontname="Arial", fontsize=9];
+ input [label="ВХОД: участок посева попадает в поле зрения камеры", shape=oval, fillcolor="#E4F2E5", color="#4B8055"];
+ subgraph cluster_system {
+  label="ГРАНИЦА МОДЕЛИ: от получения кадра до подачи раствора"; color="#7890A8"; style="rounded,dashed"; penwidth=1.5; fontsize=12; fontname="Arial";
+  A [label="1. Камера получает RGB-кадр"];
+  B [label="2. Предварительная обработка изображения"];
+  C [label="3. CV-модель распознаёт культуру, сорняк и фон"];
+  D [label="4. Уверенность распознавания ≥ порога τ?", shape=diamond, fillcolor="#FFF4D7"];
+  E [label="5. Определение координат сорняка"];
+  F [label="6. Компенсация задержки: d = v × T_sys", fillcolor="#F4EBFA"];
+  G [label="7. Контроллер выбирает форсунку и отправляет команду"];
+  H [label="8. Электроклапан открывается, раствор наносится", fillcolor="#E7F2E8"];
+  J [label="9. Журнал: кадр, время, решение, команда, расход"];
+  A -> B -> C -> D;
+  D -> E [label="да"];
+  D -> J [label="нет"];
+  E -> F -> G -> H -> J;
+ }
+ output [label="ВЫХОД: карта целей, команды и измеренные KPI", shape=oval, fillcolor="#E4F2E5", color="#4B8055"];
+ external [label="Внешние факторы: распределение сорняков, освещение, погода, рельеф", shape=note, fillcolor="#FFF8E8"];
+ controls [label="Управляемые параметры: скорость v и порог τ", shape=note, fillcolor="#F4EBFA"];
+ kpi [label="ТОЧКИ KPI: ручная разметка ↔ распознавание; команда ↔ фактическое попадание; объём раствора на гектар", shape=box, fillcolor="#EAF3FA", color="#315B83", penwidth=1.5];
+ input -> A;
+ J -> output;
+ external -> A [style=dashed, color="#B18A42"];
+ external -> C [style=dashed, color="#B18A42"];
+ controls -> D [style=dashed, color="#8462A3"];
+ controls -> F [style=dashed, color="#8462A3"];
+ J -> kpi [style=dashed, color="#315B83"];
+}
